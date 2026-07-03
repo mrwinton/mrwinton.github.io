@@ -73,14 +73,30 @@
   }
 
   ol {
-    list-style-type: decimal;
-    list-style-position: outside;
-    padding-left: 1.75rem;
+    list-style: none;
+    counter-reset: prose-ordered-list;
+    padding-left: 0;
     margin-bottom: 1.25rem;
 
     li {
+      counter-increment: prose-ordered-list;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 0.75rem;
+      align-items: start;
       margin-bottom: 0.5rem;
-      padding-left: 0.35rem;
+      padding-left: 0;
+    }
+
+    li::before {
+      content: counter(prose-ordered-list) ".";
+      grid-column: 1;
+      grid-row: 1 / span 99;
+      line-height: inherit;
+    }
+
+    li > * {
+      grid-column: 2;
     }
   }
 
@@ -181,9 +197,16 @@
     padding-left: 1.5rem;
   }
 
-  .prose ul li,
-  .prose ol li {
+  .prose ul li {
     padding-left: 0.2rem;
+  }
+
+  .prose ol {
+    padding-left: 0;
+  }
+
+  .prose ol li {
+    column-gap: 0.6rem;
   }
 
   .post-body.prose > * {
